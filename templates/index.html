@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小说人物关系图生成器</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 小说人物关系图生成器</h1>
+            <p>粘贴小说文本，AI将自动生成人物关系图</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <h2>输入小说文本</h2>
+                <textarea id="novel-text" placeholder="请在这里粘贴小说文本...&#10;&#10;示例：&#10;张三是一个年轻的剑客，他的师父是李四。李四教导张三武艺多年。王五是张三的好友，他们经常一起练武。小红是村里的医师，她经常为受伤的武者疗伤，与张三和王五都很熟悉。"></textarea>
+                <button id="analyze-btn" onclick="analyzeText()">
+                    <span id="btn-text">分析生成关系图</span>
+                    <span id="loading" style="display: none;">分析中...</span>
+                </button>
+                
+                <div id="error-message" class="error" style="display: none;"></div>
+            </div>
+
+            <div class="output-section">
+                <h2>人物关系图</h2>
+                <div class="graph-controls">
+                    <button id="reset-zoom-btn" class="control-btn" onclick="resetZoom()" style="display: none;">
+                        🔍 重置视图
+                    </button>
+                    <button id="restart-simulation-btn" class="control-btn" onclick="restartSimulation()" style="display: none;">
+                        🔄 重新布局
+                    </button>
+                    <div class="interaction-tips" style="display: none;" id="interaction-tips">
+                        <small>💡 可拖拽节点 | 滚轮缩放 | 点击节点选中 | 悬停查看详情</small>
+                    </div>
+                </div>
+                <div id="graph-container">
+                    <div id="graph-placeholder">
+                        点击"分析生成关系图"按钮开始
+                    </div>
+                    <svg id="graph-svg"></svg>
+                </div>
+                
+                <div id="character-info">
+                    <h3>人物信息</h3>
+                    <div id="characters-list"></div>
+                    
+                    <h3>关系详情</h3>
+                    <div id="relationships-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
